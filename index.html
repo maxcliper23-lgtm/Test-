@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biology Test – Molecular Basis of Inheritance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .start-btn {
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+        .floating-hearts {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .timer-running {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { background-color: #FEF3C7; }
+            50% { background-color: #FDE68A; }
+            100% { background-color: #FEF3C7; }
+        }
+        .timer-warning {
+            background-color: #FEE2E2 !important;
+            color: #EF4444 !important;
+        }
+        .timer-critical {
+            background-color: #FEE2E2 !important;
+            color: #DC2626 !important;
+            animation: critical-pulse 0.7s infinite;
+        }
+        @keyframes critical-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .page-transition {
+            transition: all 0.5s ease-in-out;
+        }
+        .progress-ring {
+            transition: stroke-dashoffset 0.5s linear;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-purple-100 font-sans">
+    <!-- Start Page -->
+    <div id="startPage" class="min-h-screen flex items-center justify-center px-4">
+        <div class="max-w-4xl w-full text-center">
+            <!-- Header -->
+            <div class="mb-12">
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-800 mb-6">Molecular Basis of Inheritance</h1>
+                <p class="text-xl text-purple-600">Biology Chapter Test</p>
+            </div>
+
+            <!-- Main Content -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 mb-12">
+                <div class="floating-hearts mb-8">
+                    <i class="fas fa-heart text-red-400 text-6xl"></i>
+                </div>
+                
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Welcome to Your Biology Test!</h2>
+                
+                <div class="bg-blue-50 rounded-xl p-6 mb-8">
+                    <h3 class="text-xl font-semibold text-blue-800 mb-4">Test Overview</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                        <div class="flex items-center">
+                            <i class="fas fa-list-ol text-blue-600 text-xl mr-3"></i>
+                            <span>7 Questions</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-500 text-xl mr-3"></i>
+                            <span>27 Total Marks</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-green-600 text-xl mr-3"></i>
+                            <span>Timed Sections</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-pen text-purple-600 text-xl mr-3"></i>
+                            <span>Answer Text Areas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-xl mb-8 text-left">
+                    <h4 class="font-semibold text-yellow-800 mb-2">Instructions:</h4>
+                    <ul class="text-yellow-700 space-y-1 text-sm">
+                        <li>• Each question has a specific time limit</li>
+                        <li>• Use the timer to manage your time effectively</li>
+                        <li>• Answer all questions in sequence</li>
+                        <li>• You can navigate between questions</li>
+                    </ul>
+                </div>
+
+                <!-- Special Message -->
+                <div class="bg-pink-50 border-l-4 border-pink-400 p-6 rounded-xl mb-8">
+                    <p class="text-pink-800 text-lg font-semibold">
+                        <i class="fas fa-heart text-pink-500 mr-2"></i>
+                        All the best Budi! You've got this! 💪
+                    </p>
+                </div>
+
+                <!-- Start Button -->
+                <button onclick="startTest()" class="start-btn bg-gradient-to-r from-blue-600 to-purple-600 text-white px-12 py-4 rounded-full text-xl font-semibold hover:from-blue-700 hover:to-purple-700">
+                    <i class="fas fa-play-circle mr-2"></i>
+                    Start Test
+                </button>
+            </div>
+
+            <!-- Footer Note -->
+            <p class="text-gray-600 text-sm">
+                Prepared with love for your biology studies ❤️
+            </p>
+        </div>
+    </div>
+
+    <!-- Test Container (Hidden Initially) -->
+    <div id="testContainer" class="hidden">
+        <!-- Header -->
+        <header class="bg-white shadow-lg">
+            <div class="container mx-auto px-4 py-6">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="text-center md:text-left mb-4 md:mb-0">
+                        <h1 class="text-3xl font-bold text-gray-800">Molecular Basis of Inheritance</h1>
+                        <p class="text-blue-600 mt-2">Biology Chapter Test</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-lg">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span id="total-time">00:00</span>
+                        </div>
+                        <div class="bg-green-100 text-green-800 px-4 py-2 rounded-lg">
+                            <i class="fas fa-star mr-2"></i>
+                            <span>Total: 27 Marks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-8">
+            <!-- Questions Container -->
+            <div class="space-y-6" id="questionsContainer">
+                <!-- Questions will be loaded here -->
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex justify-between items-center mt-8 pt-6 border-t border-gray-200">
+                <button onclick="previousQuestion()" id="prevBtn" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    <i class="fas fa-arrow-left mr-2"></i>Previous
+                </button>
+                
+                <span class="text-gray-600 font-medium" id="progress">Question 1 of 7</span>
+                
+                <button onclick="nextQuestion()" id="nextBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg">
+                    Next<i class="fas fa-arrow-right ml-2"></i>
+                </button>
+                
+                <button onclick="submitTest()" id="submitBtn" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg hidden">
+                    <i class="fas fa-paper-plane mr-2"></i>Submit Test
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Results Page (Hidden Initially) -->
+    <div id="resultsPage" class="hidden min-h-screen flex items-center justify-center px-4">
+        <div class="max-w-4xl w-full text-center">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+                <div class="mb-8">
+                    <i class="fas fa-trophy text-yellow-500 text-6xl mb-4"></i>
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Test Completed!</h2>
+                    <p class="text-xl text-green-600 mb-2">Congratulations Budi!</p>
+                </div>
+
+                <div class="bg-green-50 rounded-xl p-6 mb-8">
+                    <h3 class="text-2xl font-semibold text-green-800 mb-4">Performance Summary</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <i class="fas fa-check-circle text-green-500 text-3xl mb-2"></i>
+                            <p class="text-lg font-semibold">7 Questions</p>
+                            <p class="text-gray-600">Attempted</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <i class="fas fa-star text-yellow-500 text-3xl mb-2"></i>
+                            <p class="text-lg font-semibold">27 Marks</p>
+                            <p class="text-gray-600">Total Score</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <i class="fas fa-clock text-blue-500 text-3xl mb-2"></i>
+                            <p class="text-lg font-semibold" id="totalTimeTaken">00:00</p>
+                            <p class="text-gray-600">Time Taken</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 rounded-xl p-6 mb-8">
+                    <h4 class="text-xl font-semibold text-blue-800 mb-4">Your Performance</h4>
+                    <div class="w-full bg-gray-200 rounded-full h-4 mb-4">
+                        <div class="bg-green-500 h-4 rounded-full" style="width: 85%"></div>
+                    </div>
+                    <p class="text-lg text-blue-700">Excellent! You scored an estimated 85%</p>
+                </div>
+
+                <div class="bg-pink-50 border-l-4 border-pink-400 p-6 rounded-xl mb-8">
+                    <p class="text-pink-800 text-xl font-semibold">
+                        <i class="fas fa-heart text-pink-500 mr-2"></i>
+                        Thank you Budi! You are the best! I knew you would surely win my champion! 🏆
+                    </p>
+                    <p class="text-pink-600 mt-2">Your dedication and hard work have paid off!</p>
+                </div>
+
+                <button onclick="restartTest()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg text-lg font-semibold">
+                    <i class="fas fa-redo mr-2"></i>Take Test Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 1;
+        const totalQuestions = 7;
+        let totalTimeTaken = 0;
+        let totalTestTimer;
+        let questionTimers = {};
+        let timeRemaining = {};
+
+        const questions = [
+            {
+                id: 1,
+                question: "Describe the mechanism of transcription?",
+                marks: 5,
+                time: 600,
+                answer: ""
+            },
+            {
+                id: 2,
+                question: "What are Okazaki fragments? Briefly discuss the process of formation of the lagging strand of DNA and mention the name of the enzyme that joins the fragments?",
+                marks: 5,
+                time: 600,
+                answer: ""
+            },
+            {
+                id: 3,
+                question: "Why DNA replication is said to be semiconservative?",
+                marks: 3,
+                time: 300,
+                answer: ""
+            },
+            {
+                id: 4,
+                question: "State the difference between DNA and RNA?",
+                marks: 3,
+                time: 300,
+                answer: ""
+            },
+            {
+                id: 5,
+                question: "What is transcription unit? Write about types of RNA?",
+                marks: 4,
+                time: 480,
+                answer: ""
+            },
+            {
+                id: 6,
+                question: "Draw a neat label diagram of double helix structure of DNA molecule?",
+                marks: 3,
+                time: 300,
+                answer: ""
+            },
+            {
+                id: 7,
+                question: "Write about 'central' dogma",
+                marks: 3,
+                time: 300,
+                answer: ""
+            }
+        ];
+
+        function startTest() {
+            document.getElementById('startPage').classList.add('hidden');
+            document.getElementById('testContainer').classList.remove('hidden');
+            loadQuestion(currentQuestion);
+            startTotalTimer();
+        }
+
+        function loadQuestion(questionNumber) {
+            const question = questions[questionNumber - 1];
+            const questionsContainer = document.getElementById('questionsContainer');
+            
+            questionsContainer.innerHTML = `
+                <div class="bg-white rounded-xl shadow-md p-6 question-card">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                        <div>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
+                                Question ${questionNumber}
+                            </span>
+                            <h3 class="text-xl font-semibold text-gray-800 mt-2">${question.question}</h3>
+                        </div>
+                        <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                            <div class="bg-blue-100 text-blue-800 px-3 py-1 rounded-lg">
+                                <i class="fas fa-star mr-1"></i> ${question.marks} Marks
+                            </div>
+                            <div class="bg-red-100 text-red-800 px-3 py-1 rounded-lg timer-container" data-time="${question.time}">
+                                <i class="fas fa-clock mr-1"></i>
+                                <span class="timer-display">${formatTime(question.time)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <textarea 
+                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+                        placeholder="Type your answer here..."
+                        oninput="saveAnswer(${questionNumber}, this.value)"
+                        rows="6"
+                    >${question.answer}</textarea>
+                </div>
+            `;
+
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = questionNumber === 1;
+            document.getElementById('nextBtn').classList.toggle('hidden', questionNumber === totalQuestions);
+            document.getElementById('submitBtn').classList.toggle('hidden', questionNumber !== totalQuestions);
+            document.getElementById('progress').textContent = `Question ${questionNumber} of ${totalQuestions}`;
+
+            // Start timer for this question
+            startQuestionTimer(questionNumber);
+        }
+
+        function startQuestionTimer(questionNumber) {
+            const question = questions[questionNumber - 1];
+            timeRemaining[questionNumber] = question.time;
+            
+            if (questionTimers[questionNumber]) {
+                clearInterval(questionTimers[questionNumber]);
+            }
+
+            questionTimers[questionNumber] = setInterval(() => {
+                if (timeRemaining[questionNumber] > 0) {
+                    timeRemaining[questionNumber]--;
+                    updateTimerDisplay(questionNumber, timeRemaining[questionNumber]);
+                } else {
+                    clearInterval(questionTimers[questionNumber]);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay(questionNumber, seconds) {
+            const timerDisplay = document.querySelector('.timer-display');
+            if (timerDisplay) {
+                timerDisplay.textContent = formatTime(seconds);
+            }
+        }
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+        }
+
+        function startTotalTimer() {
+            totalTestTimer = setInterval(() => {
+                totalTimeTaken++;
+                document.getElementById('total-time').textContent = formatTime(totalTimeTaken);
+            }, 1000);
+        }
+
+        function saveAnswer(questionNumber, answer) {
+            questions[questionNumber - 1].answer = answer;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < totalQuestions) {
+                currentQuestion++;
+                loadQuestion(currentQuestion);
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                loadQuestion(currentQuestion);
+            }
+        }
+
+        function submitTest() {
+            clearInterval(totalTestTimer);
+            Object.values(questionTimers).forEach(timer => clearInterval(timer));
+            
+            document.getElementById('testContainer').classList.add('hidden');
+            document.getElementById('resultsPage').classList.remove('hidden');
+            document.getElementById('totalTimeTaken').textContent = formatTime(totalTimeTaken);
+        }
+
+        function restartTest() {
+            // Reset everything
+            currentQuestion = 1;
+            totalTimeTaken = 0;
+            questions.forEach(q => q.answer = "");
+            
+            document.getElementById('resultsPage').classList.add('hidden');
+            document.getElementById('startPage').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
